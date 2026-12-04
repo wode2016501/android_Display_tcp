@@ -14,9 +14,7 @@
 #include <sys/time.h>
 #include <time.h>
 #include <linux/time.h>
-// #define printf(...) printf( LOG_TAG, __VA_ARGS__)
-// #define fprintf(stderr,...) fprintf(stderr, LOG_TAG, __VA_ARGS__)
-// #define printf(...) printf(  __VA_ARGS__)
+
 #define SLOT_MAX 25
 char iID[SLOT_MAX];
 int eventCount = 0;
@@ -127,8 +125,8 @@ void send_touch_event(int id, int x, int y, int action)
 
 		// printf("eventCount :%d\n", eventCount);
 
-		// if (eventCount == 0)
-		//	send_input_event_test(EV_KEY, BTN_TOUCH, 0);
+		 if (eventCount == 0)
+			send_input_event_test(EV_KEY, BTN_TOUCH, 0);
 	}
 
 	// SYN_REPORT
@@ -213,7 +211,6 @@ int create_virtual_device()
 	}
 
 	printf("配置虚拟输入设备...\n");
-
 	// 1. 配置触摸事件
 	ioctl(fd, UI_SET_EVBIT, EV_KEY);
 	ioctl(fd, UI_SET_KEYBIT, BTN_TOUCH);
